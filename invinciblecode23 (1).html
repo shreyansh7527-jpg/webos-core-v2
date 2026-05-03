@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>invincible</title>
+<style>
+/* 
+  making it vibrant like requested
+  sorry if css is messy, 2 hours left till submission!
+*/
+body { 
+  margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden; 
+  background-color: #000; color: #fff; font-family: sans-serif; user-select: none;
+  background-size: cover; background-position: center; transition: background-image 0.5s;
+}
+
+#dim { position: fixed; inset: 0; z-index: 1; background: rgba(0,0,0,0.4); }
+
+/* INVINCIBLE glowing text */
+.glw-title {
+  position: absolute; top: 25%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 90px; font-weight: 900; color: transparent;
+  -webkit-text-stroke: 3px #00e5ff; letter-spacing: 20px;
+  text-shadow: 0 0 20px #00e5ff, 0 0 50px #ff00ff;
+  z-index: 2; pointer-events: none; animation: pulse 3s infinite;
+}
+@keyframes pulse { 0% { opacity:0.8; } 50% { opacity:1; text-shadow: 0 0 40px #00e5ff, 0 0 80px #ff00ff; } 100% { opacity:0.8; } }
+
+.topBar {
+  position: fixed; top: 0; width: 100%; height: 40px; z-index: 50;
+  background: rgba(0,0,0,0.8); display: flex; justify-content: space-between; align-items: center; 
+  padding: 0 20px; border-bottom: 2px solid #ff00ff; font-weight: bold;
+}
+
+.gBar {
+  position: absolute; top: 60px; left: 49%; transform: translateX(-50%);
+  width: 450px; background: #fff; height: 45px; border-radius: 25px;
+  display: flex; align-items: center; padding: 0 20px; z-index: 10;
+  box-shadow: 0 5px 15px rgba(255,0,255,0.5); border: 2px solid #00e5ff;
+}
+.gBar input { flex: 1; border: none; outline: none; font-size: 16px; margin-left: 10px; color: #000; background: transparent; }
+
+.q-box {
+  position: absolute; top: 130px; left: 50%; transform: translateX(-50%);
+  text-align: center; z-index: 10; width: 600px;
+  background: rgba(0,0,0,0.6); padding: 15px; border-radius: 10px; border-left: 4px solid #00e5ff;
+}
+.q-txt { font-size: 16px; font-style: italic; color: #eee; }
+.q-aut { font-size: 12px; font-weight: bold; color: #ff00ff; margin-top: 5px; }
+
+.icons {
+  position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; gap: 30px; z-index: 20;
+}
+.icn { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.icn:active { transform: translateY(3px); }
+.bx {
+  width: 75px; height: 75px; background: rgba(0,0,0,0.8); border: 2px solid #00e5ff;
+  border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 35px;
+  box-shadow: 0 0 15px rgba(0,229,255,0.5);
+}
+.icn:hover .bx { border-color: #ff00ff; box-shadow: 0 0 20px rgba(255,0,255,0.8); }
+.lbl { margin-top: 8px; font-size: 14px; font-weight: bold; background: rgba(0,0,0,0.5); padding: 2px 8px; border-radius: 5px;}
+
+.dock {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.8); padding: 12px 20px; border-radius: 20px;
+  display: flex; gap: 15px; z-index: 50; border: 2px solid #ff00ff;
+}
+.d-btn {
+  background: #222; color: #fff; padding: 10px 15px; border-radius: 8px;
+  cursor: pointer; font-weight: bold; border: 1px solid #00e5ff;
+}
+.d-btn:active { background: #00e5ff; color: #000; }
+
+.cred {
+  position: absolute; bottom: 15px; right: 20px; font-size: 14px; color: #fff;
+  font-weight: bold; z-index: 10; text-shadow: 1px 1px 3px #000;
+}
+
+.win {
+  position: absolute; top: 15%; left: 20%; background: rgba(15,15,20,0.95); 
+  border: 2px solid #00e5ff; display: none; flex-direction: column; 
+  z-index: 100; box-shadow: 0 10px 40px #000; border-radius: 10px; overflow: hidden;
+}
+.wHdr {
+  height: 40px; background: #000; display: flex; justify-content: space-between;
+  align-items: center; padding: 0 15px; cursor: move; border-bottom: 2px solid #ff00ff;
+}
+.wTit { font-weight: bold; color: #00e5ff; font-size: 15px; text-transform: uppercase;}
+.wX { color: #ff3333; font-weight: bold; cursor: pointer; font-size: 18px; }
+.wCnt { flex: 1; padding: 20px; overflow-y: auto; }
+
+input.fld, select.fld { width: 100%; padding: 12px; margin-bottom: 15px; background: #000; color: #fff; border: 1px solid #00e5ff; box-sizing: border-box; }
+button.act { width: 100%; padding: 14px; background: #ff00ff; color: #fff; font-weight: bold; border: none; cursor: pointer; margin-bottom: 15px; font-size: 16px; border-radius: 5px;}
+.outBx { padding: 15px; border: 2px dashed #00e5ff; background: #000; color: #00e5ff; font-weight: bold; font-size: 18px; text-align: center; }
+
+/* android calc sizing */
+.c-disp { width: 100%; height: 80px; background: #000; border: 1px solid #333; color: #fff; font-size: 40px; text-align: right; outline: none; padding-right: 15px; margin-bottom: 15px; border-radius: 8px; box-sizing: border-box;}
+.c-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.c-b { background: #3c4043; color: #e8eaed; border-radius: 8px; height: 65px; display: flex; justify-content: center; align-items: center; font-size: 26px; cursor: pointer; font-weight: bold; border: 1px solid #222;}
+.c-b:active { background: #5f6368; }
+.c-op { color: #8ab4f8; }
+.c-eq { background: #8ab4f8; color: #000; }
+.c-ac { color: #ff4a4a; }
+
+iframe { width: 100%; height: 100%; border: none; background: #fff; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<div id="dim"></div>
+
+<div class="glw-title">INVINCIBLE</div>
+
+<div class="topBar">
+  <div style="color:#00e5ff;">hi how are you</div>
+  <div id="tm">00:00</div>
+</div>
+
+<div class="gBar">
+  <form action="https://www.google.com/search" method="GET" target="_blank" style="width: 100%; display: flex; align-items: center; margin: 0; padding: 0;">
+    <span style="color: #4285F4; font-weight: 900; font-size: 24px; margin-right: 12px;">G</span>
+    <input type="text" name="q" placeholder="Search google...">
+  </form>
+</div>
+
+<div class="q-box">
+  <div class="q-txt" id="qt">"First, solve the problem. Then, write the code."</div>
+  <div class="q-aut" id="qa">- John Johnson</div>
+</div>
+
+<div class="icons">
+  <div class="icn" onclick="oW('wCalc')"><div class="bx">🧮</div><div class="lbl">Calculator</div></div>
+  <div class="icn" onclick="oW('wUnit')"><div class="bx">⚖️</div><div class="lbl">Converter</div></div>
+  <div class="icn" onclick="oW('wNote')"><div class="bx">📝</div><div class="lbl">Notepad</div></div>
+  <div class="icn" onclick="oW('wJoke')"><div class="bx">😂</div><div class="lbl">Jokes</div></div>
+  <div class="icn" onclick="oW('wGame')"><div class="bx">🎮</div><div class="lbl">Game</div></div>
+</div>
+
+<div class="dock">
+  <div class="d-btn" onclick="cWall()">🖼️ Change Wall</div>
+  <div class="d-btn" onclick="alert('ran out of time for browser sorry!')">🌐 Browser</div>
+  <div class="d-btn" onclick="alert('vs code integration glitched out, maybe next time')">💻 VS Code</div>
+</div>
+
+<div class="cred">
+  made by adarsh , shreyansh , and <span style="font-size:10px;">(vidit)</span>
+</div>
+
+<!-- Apps -->
+<div id="wCalc" class="win" style="width: 420px; height: 620px; left: 30%;">
+  <div class="wHdr" id="dCalc"><span class="wTit">Smart Calc</span><div class="wX" onclick="cW('wCalc')">X</div></div>
+  <div class="wCnt" style="background:#202124;">
+    <!-- logic might fail on big numbers but ui looks like android -->
+    <input type="text" id="cd" class="c-disp" disabled>
+    <div class="c-grid">
+      <div class="c-b c-ac" onclick="cClr()">C</div><div class="c-b c-op" onclick="cAdd('(')">(</div><div class="c-b c-op" onclick="cAdd(')')">)</div><div class="c-b c-op" onclick="cAdd('/')">÷</div>
+      <div class="c-b" onclick="cAdd('7')">7</div><div class="c-b" onclick="cAdd('8')">8</div><div class="c-b" onclick="cAdd('9')">9</div><div class="c-b c-op" onclick="cAdd('*')">×</div>
+      <div class="c-b" onclick="cAdd('4')">4</div><div class="c-b" onclick="cAdd('5')">5</div><div class="c-b" onclick="cAdd('6')">6</div><div class="c-b c-op" onclick="cAdd('-')">−</div>
+      <div class="c-b" onclick="cAdd('1')">1</div><div class="c-b" onclick="cAdd('2')">2</div><div class="c-b" onclick="cAdd('3')">3</div><div class="c-b c-op" onclick="cAdd('+')">+</div>
+      <div class="c-b" style="grid-column: span 2;" onclick="cAdd('0')">0</div><div class="c-b" onclick="cAdd('.')">.</div><div class="c-b c-eq" onclick="cSol()">=</div>
+    </div>
+  </div>
+</div>
+
+<div id="wUnit" class="win" style="width: 420px; left: 35%;">
+  <div class="wHdr" id="dUnit"><span class="wTit">Physics Conv</span><div class="wX" onclick="cW('wUnit')">X</div></div>
+  <div class="wCnt">
+    <select id="pt" class="fld">
+      <option value="f">Force (N to lbf)</option>
+      <option value="p">Pressure (Pa to atm)</option>
+      <option value="d">Distance (M to KM)</option>
+      <option value="w">Weight (Kg to Lbs)</option>
+    </select>
+    <input type="number" id="pv" class="fld" placeholder="enter value">
+    <button class="act" onclick="doConv()">Convert</button>
+    <div class="outBx" id="pr">-</div>
+  </div>
+</div>
+
+<div id="wNote" class="win" style="width: 450px; left: 20%; height: 500px;">
+  <div class="wHdr" id="dNote"><span class="wTit">Local Notes</span><div class="wX" onclick="cW('wNote')">X</div></div>
+  <div class="wCnt">
+    <!-- uses local storage to save -->
+    <textarea id="ntInp" class="fld" style="height: 120px; resize: none;" placeholder="Type your notes..."></textarea>
+    <button class="act" onclick="sNot()">Save Note</button>
+    <div id="nLst"></div>
+  </div>
+</div>
+
+<div id="wJoke" class="win" style="width: 400px; left: 35%;">
+  <div class="wHdr" id="dJoke"><span class="wTit">Dev Jokes</span><div class="wX" onclick="cW('wJoke')">X</div></div>
+  <div class="wCnt" style="text-align: center;">
+    <div class="outBx" id="jT" style="color:#fff; background:#000; min-height:100px; display:flex; align-items:center; justify-content:center;">loading...</div>
+    <button class="act" style="margin-top: 15px;" onclick="nJok()">Read Another</button>
+  </div>
+</div>
+
+<div id="wGame" class="win" style="width: 75%; height: 80%; left: 12%; top: 10%;">
+  <div class="wHdr" id="dGame"><span class="wTit">Grammar App</span><div class="wX" onclick="cW('wGame')">X</div></div>
+  <div class="wCnt" style="padding: 0;">
+    <iframe src="best.html"></iframe>
+  </div>
+</div>
+
+<script>
+// array of 8 wallpapers as requested
+var wps = [
+  'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2560',
+  'https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2560',
+  'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=2560',
+  'https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?q=80&w=2560',
+  'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2560',
+  'https://images.unsplash.com/photo-1475274047050-1d0c0975864c?q=80&w=2560',
+  'https://images.unsplash.com/photo-1494548162494-384bba4ab999?q=80&w=2560',
+  'https://images.unsplash.com/photo-1531256379416-9f000e90aacc?q=80&w=2560'
+];
+var wpI = 0;
+document.body.style.backgroundImage = "url('" + wps[0] + "')";
+
+function cWall() {
+  wpI++;
+  if(wpI >= wps.length) wpI = 0;
+  document.body.style.backgroundImage = "url('" + wps[wpI] + "')";
+}
+
+var qts = [
+  {t: "First, solve the problem. Then, write the code.", a: "John Johnson"},
+  {t: "Talk is cheap. Show me the code.", a: "Linus Torvalds"},
+  {t: "Code is like humor. When you have to explain it, it’s bad.", a: "Cory House"},
+  {t: "Make it work, make it right, make it fast.", a: "Kent Beck"}
+];
+var qI = 0;
+setInterval(function(){
+  qI++; if(qI >= qts.length) qI = 0;
+  document.getElementById('qt').innerText = '"' + qts[qI].t + '"';
+  document.getElementById('qa').innerText = "- " + qts[qI].a;
+}, 6000);
+
+setInterval(function(){
+  var d = new Date();
+  document.getElementById('tm').innerText = d.getHours() + ":" + d.getMinutes().toString().padStart(2, '0');
+}, 1000);
+
+var zIdx = 100;
+function oW(id) {
+  var w = document.getElementById(id);
+  zIdx++;
+  w.style.zIndex = zIdx;
+  w.style.display = 'flex';
+}
+function cW(id) { document.getElementById(id).style.display = 'none'; }
+
+// drag logic is standard dom stuff
+function dL(wId, hId) {
+  var w = document.getElementById(wId);
+  var h = document.getElementById(hId);
+  var isD = false, ox = 0, oy = 0;
+  h.onmousedown = function(e) {
+    if(e.target.className == 'wX') return;
+    isD = true;
+    ox = e.clientX - w.offsetLeft;
+    oy = e.clientY - w.offsetTop;
+    zIdx++;
+    w.style.zIndex = zIdx;
+  };
+  document.onmouseup = function() { isD = false; };
+  document.onmousemove = function(e) {
+    if(isD) {
+      w.style.left = (e.clientX - ox) + 'px';
+      w.style.top = (e.clientY - oy) + 'px';
+    }
+  };
+}
+dL('wCalc', 'dCalc'); dL('wUnit', 'dUnit'); dL('wNote', 'dNote'); dL('wJoke', 'dJoke'); dL('wGame', 'dGame');
+
+var cS = "";
+function cAdd(v) { 
+  if(v === '×') v = '*';
+  if(v === '÷') v = '/';
+  if(v === '−') v = '-';
+  cS += v; 
+  document.getElementById('cd').value = cS.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−'); 
+}
+function cClr() { cS = ""; document.getElementById('cd').value = ""; }
+function cSol() {
+  try {
+    // risky eval but good enough for hackathon
+    cS = String(eval(cS));
+    document.getElementById('cd').value = cS;
+  } catch(e) {
+    cS = ""; document.getElementById('cd').value = "Error";
+  }
+}
+
+function doConv() {
+  var t = document.getElementById('pt').value;
+  var v = document.getElementById('pv').value;
+  if(v == "") return;
+  var a = "";
+  if(t == 'f') a = (v * 0.2248).toFixed(2) + " lbf";
+  if(t == 'p') a = (v / 101325).toExponential(4) + " atm";
+  if(t == 'd') a = (v / 1000) + " KM";
+  if(t == 'w') a = (v * 2.20462).toFixed(2) + " Lbs";
+  document.getElementById('pr').innerText = a;
+}
+
+var nA = JSON.parse(localStorage.getItem('std_notes') || "[]");
+rN();
+function sNot() {
+  var t = document.getElementById('ntInp').value;
+  if(t != "") {
+    nA.push(t);
+    localStorage.setItem('std_notes', JSON.stringify(nA));
+    document.getElementById('ntInp').value = '';
+    rN();
+  }
+}
+function rmN(i) {
+  nA.splice(i,1);
+  localStorage.setItem('std_notes', JSON.stringify(nA));
+  rN();
+}
+function rN() {
+  var h = "";
+  for(var i=0; i<nA.length; i++) {
+    h += "<div style='background:rgba(0,0,0,0.6); padding:15px; margin-bottom:10px; border-radius:5px; border-left:3px solid #ff00ff; display:flex; justify-content:space-between;'><span style='word-wrap:break-word; max-width:85%;'>" + nA[i] + "</span><span onclick='rmN(" + i + ")' style='color:#ff3333; cursor:pointer; font-weight:bold;'>X</span></div>";
+  }
+  document.getElementById('nLst').innerHTML = h;
+}
+
+var jA = [
+  "A SQL query goes into a bar, walks up to two tables and asks: 'Can I join you?'",
+  "How many programmers does it take to change a light bulb?\nNone, that's a hardware problem.",
+  "Why do Java developers wear glasses?\nBecause they don't C#.",
+  "Wife: 'Windows pe curtain laga do.'\nMe: 'Par usme toh pehle se firewall hai!'",
+  "Programming is 10% writing code and 90% figuring out why it doesn't work."
+];
+var jI = 0;
+function nJok() {
+  document.getElementById('jT').innerText = jA[jI];
+  jI++;
+  if(jI >= jA.length) jI = 0;
+}
+nJok();
+</script>
+</body>
+</html>
